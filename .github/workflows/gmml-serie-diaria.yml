@@ -1,0 +1,53 @@
+name: gmml-serie-diaria
+
+on:
+  schedule:
+    - cron: "15 15 * * *"   # 10:15 hora de Lima, todos los días
+  workflow_dispatch:
+    inputs:
+      desde:
+        description: "Fecha inicial AAAA-MM-DD para el historial (vacío = solo reportes nuevos)"
+        required: false
+        default: ""
+      max:
+        description: "Máximo de reportes por corrida"
+        required: false
+        default: "5"
+
+permissions:
+  contents: write
+
+jobs:
+  serie:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar pdftotext
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+
+      - name: Pruebas
+        run: |
+          pip install -r requirements.txt
+          python -m pytest -q
+
+      - name: Agregar reportes nuevos
+        env:
+          DESDE: ${{ inputs.desde }}
+          MAXIMO: ${{ inputs.max }}
+        run: |
+          mkdir -p data/serie data/calidad
+          if [ -n "$DESDE" ]; then ARGS="--desde $DESDE"; else ARGS=""; fi
+          python src/gmml.py $ARGS --max "${MAXIMO:-5}"
+
+      - name: Guardar cambios
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data
+          git diff --cached --quiet || git commit -m "Actualiza serie diaria GMML"
+          git push
