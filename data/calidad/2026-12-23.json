@@ -1,0 +1,12 @@
+{
+  "fecha": "2026-12-23",
+  "productos": 72,
+  "sin_precio_hoy": 0,
+  "alertas": [
+    "Cambio mayor a 50 % frente a la fecha anterior: Arveja Verde Blanca Serrana",
+    "Cambio mayor a 50 % frente a la fecha anterior: Pimiento Morron"
+  ],
+  "sha256_pdf": "1672c6d4adb34d1efee856e2db8804b74053331e786fe73e1aa7dae5f838cdc6",
+  "fuente_url": "https://cdn.www.gob.pe/uploads/document/file/11183794/8885675-reporte-de-ingreso-y-precios-en-el-gran-mercado-mayorista-de-lima-23-12-2026.pdf",
+  "filas_no_leidas": []
+}
