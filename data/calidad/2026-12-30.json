@@ -1,0 +1,12 @@
+{
+  "fecha": "2026-12-30",
+  "productos": 72,
+  "sin_precio_hoy": 0,
+  "alertas": [
+    "Cambio mayor a 50 % frente a la fecha anterior: Limon Sutil Bolsa",
+    "Cambio mayor a 50 % frente a la fecha anterior: Limon Sutil Cajon"
+  ],
+  "sha256_pdf": "3b2db72b2660f33634ee0c4c2c7505d264a16444601db776d667eb475a0f9b17",
+  "fuente_url": "https://cdn.www.gob.pe/uploads/document/file/11201075/8885675-reporte-de-ingreso-y-precios-en-el-gran-mercado-mayorista-de-lima-30-12-2026.pdf",
+  "filas_no_leidas": []
+}
